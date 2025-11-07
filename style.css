@@ -1,0 +1,306 @@
+body{
+    background-color: #fdf6f0;
+    color: #4a2c2a;
+}
+
+/* NAVBAR */
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:1.2rem 2rem;
+    background-color: #3e2723;
+    color:white;
+    position:sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: "Playfair Display", serif;
+  color: #f1e0d6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+    text-shadow: 0 0 10px rgba(215, 168, 110, 0.8);
+}
+
+/* Effet lumineux doré au survol */
+.logo:hover {
+  color: #d7a86e;
+  transform: scale(1.1) rotate(-2deg);
+  text-shadow: 0 0 10px rgba(215, 168, 110, 0.8);
+}
+
+/* Petite ligne dorée décorative en dessous */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #d7a86e, transparent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover::after {
+  transform: scaleX(1);
+}
+
+
+.navbar ul {
+    display: flex;
+    gap:1.5rem;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #f1e0d6;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #d7a86e;
+}
+
+/* HERO SECTION*/
+.hero {
+  height: 90vh;
+  background: url("https://cdn.pixabay.com/photo/2025/11/01/04/54/ai-generated-9930019_1280.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero h2 {
+  font-size: 3.2rem;
+  margin-bottom: 2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #4b2e22, #d7a86e, #4b2e22);
+  background-size: 300%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 5s ease-in-out infinite, fadeInZoom 2s ease forwards;
+  transition: transform 0.5s ease;
+  font-family: "Playfair Display", serif;
+}
+
+/* Hover : augmente la taille et change la direction du dégradé */
+.hero h2:hover {
+  transform: scale(1.2);
+  animation: gradientMoveReverse 3s ease-in-out infinite;
+}
+
+/* Animation du dégradé : le brun se déplace sur le texte */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Version inverse pour le hover */
+@keyframes gradientMoveReverse {
+  0% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Animation d’apparition (zoom + fade) */
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  color: #fff;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.btn-menu {
+  background-color: #d7a86e;
+  color: #3e2723;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: 0.3s;
+
+}
+
+.btn-menu:hover {
+  background-color: #f1e0d6;
+  transform: scale(1.05);
+}
+
+/* MENU */
+.menu {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: #fff8f3;
+}
+
+.menu h2 {
+  font-size: 2.2rem;
+  color: #3e2723;
+  margin-bottom: 2rem;
+}
+
+.menu-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.item {
+  background-color: white;
+  border-radius: 10px;
+  width: 250px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.item:hover {
+  transform: translateY(-5px);
+}
+
+.item img {
+  width: 100%;
+  height: 180px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  object-fit: cover;
+}
+
+.item h3 {
+  margin: 1rem 0 0.5rem;
+  color: #6d4c41;
+}
+
+.item p {
+  padding: 0 1rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* ABOUT */
+.about {
+  background: linear-gradient(135deg, #fff8f3, #f3e0d6);
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about h2 {
+  font-size: 2.4rem;
+  color: #3e2723;
+  margin-bottom: 1.5rem;
+  font-family: "Playfair Display", serif;
+  position: relative;
+}
+
+/* Ligne décorative sous le titre */
+.about h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background-color: #d7a86e;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.about p {
+  max-width: 800px;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #5d4037;
+}
+
+/* Image décorative dans le coin */
+.about::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  width: 200px;
+  height: 200px;
+  background: url("https://cdn.pixabay.com/photo/2018/08/06/14/34/coffee-3581227_640.png") center/contain no-repeat;
+  opacity: 0.15;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+/* Effet doux au survol */
+.about:hover::before {
+  opacity: 0.25;
+  transform: rotate(0deg) scale(1.05);
+  transition: all 1s ease-in-out;
+}
+
+
+/* CONTACT */
+.contact {
+  background-color: #3e2723;
+  color: #f1e0d6;
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.contact p {
+  font-size: 1.1rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  background-color: #2b1b18;
+  color: #f1e0d6;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
